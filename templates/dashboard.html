@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Enrollments</h2>
+<a href="{{ url_for('courses') }}" class="btn btn-success mb-3">Enroll in More Courses</a>
+{% if enrollments %}
+  <ul class="list-group">
+    {% for e in enrollments %}
+      <li class="list-group-item">{{ e.course.name }}</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No enrollments yet.</p>
+{% endif %}
+{% endblock %}
